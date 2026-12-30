@@ -3,7 +3,7 @@ var exec = require('child_process').exec;
 var fs = require('fs');
 
 var config = {
-    numWorkers: require('os').cpus().length,
+    numWorkers: 1,
     refreshTime: 1000, // Milliseconds between data refreshes.
     logFileName: "log"+new Date().toISOString().slice(0,19).replace(/:/g,"-")+".csv",
     worker: {
@@ -15,8 +15,8 @@ var config = {
     },
 };
 
-cluster.setupMaster({
-    exec: "worker.js"
+cluster.setupPrimary({
+    exec: require.resolve('./worker.js')
 });
 
 // Fork workers as needed.
@@ -26,14 +26,13 @@ for (var i = 0; i < config.numWorkers; i++)
         worker.maxMessageId = 1;
         worker.requestData = function(callback) {
             var id = worker.maxMessageId++;
-            worker.callbacks[id] = callback;
-            worker.send({id: id});
+            require('./metrics').request(worker, id, callback, 800);
         };
         worker.on('message', function(data) {
             if (!data.id) return;
             var callback = worker.callbacks[data.id];
             if (!callback) return;
-            delete worker.callbacks[data.id];
+            
             callback(data);
         });
         worker.on('exit', function(code, signal) {
@@ -142,55 +141,23 @@ function getProcessStats(pid, callback) {
     });
 }
 
-function appendStats(data, dest) {
-    for (var key in data) {
-        var val = data[key];
-        if (typeof val == 'object') {
-            if (!dest[key]) dest[key] = {};
-            appendStats(val, dest[key]);
-        } else if (typeof val == 'number') {
-            if (!dest[key]) dest[key] = [];
-            dest[key].push(val);
-        } else throw new Error('Unknown type to append.');
-    }
-}
-
-function processDataFrame(d) { // Count cumulative metrics.
+const {summarize} = require('./metrics');
+function processDataFrame(d) {
     d.generationTime = hrtime() - d.time;
-
-    // Convert worker ticks to statictics.
-    var totals = {};
-    d.workerIds.forEach(function(id) {
-        var data = d.workersData[id];
-        var ticks = data.ticks.length ? data.ticks : [0];
-        ticks.sort(function(a,b) {return a-b});
-        data.mint = ticks[0];
-        data.avgt = data.timeFromLast/ticks.length;
-        data.p50t = ticks[Math.floor(ticks.length*0.50)]; // median
-        data.p90t = ticks[Math.floor(ticks.length*0.90)]; // 90 percentile
-        data.maxt = ticks[ticks.length-1];
-        appendStats(data, totals);
-        appendStats(d.workersProc[id], totals);
-    });
-
-    // Calculate cumulative metrics.
-    var sum = function(arr) {return arr.reduce(function(a,b){return a+b},0)};
-    var avg = function(arr) {return sum(arr)/arr.length};
-    var max = function(arr) {return arr.reduce(function(a,b){return Math.max(a,b)},0)};
-
-    d.totals = {
-        cpuPercent: sum(totals.cpuPercent),
-        rss: sum(totals.rss),
-        mem: {
-            heapTotal: sum(totals.mem.heapTotal),
-            heapUsed: sum(totals.mem.heapUsed),
-        },
-        conns: sum(totals.conns),
-        packets: sum(totals.packets),
-        avgt: avg(totals.avgt),
-        p90t: avg(totals.p90t),
-        maxt: max(totals.maxt),
-    };
+    const all = [];
+    const t = d.totals = {cpuPercent:0, rss:0, mem:{heapTotal:0,heapUsed:0}, conns:0, packets:0};
+    for (const id of d.workerIds) {
+        const w = d.workersData[id], proc = d.workersProc[id];
+        Object.assign(w, summarize(w.ticks));
+        all.push(...w.ticks);
+        t.cpuPercent += proc.cpuPercent;
+        t.rss += proc.rss;
+        t.conns += w.conns;
+        t.packets += w.packets;
+        t.mem.heapTotal += w.mem.heapTotal;
+        t.mem.heapUsed += w.mem.heapUsed;
+    }
+    Object.assign(t, summarize(all));
 }
 
 function requestAsyncDataFrame(step, callback) {
@@ -206,6 +173,12 @@ function requestAsyncDataFrame(step, callback) {
 
     var checkFinished = function() {
         if (--callbacksToDo === 0) {
+            if (!dataFrame.workerIds.length || dataFrame.cpu.user == null ||
+                dataFrame.mem.used == null || dataFrame.workerIds.some(id =>
+                    !dataFrame.workersData[id] || dataFrame.workersProc[id].rss == null)) {
+                console.warn('Skipping incomplete frame', step);
+                return;
+            }
             processDataFrame(dataFrame);
             callback(dataFrame);
         }

@@ -1,3 +1,21 @@
+# GroNetz – lokale Verbindungsprobe
+
+Die GroCode-Probe funktioniert ohne JavaScript. Den [Originalinterpreter](https://github.com/dcgrosi/GroTeckMathe/blob/866d6faf1e1a5d385297dd213b69db0aa292b2e8/GroCode/grocode-interpreter-2026-12-09.py) separat als interpreter.py ablegen und mit Python 3.11+ ausführen.
+
+```
+python3 probe.py interpreter.py
+```
+
+GroNetz.gro entscheidet über SENDEN, WARTEN und ENDE. Python übernimmt die lokale HTTP-Verbindung. Acht Zustände und zwei Mittelwertfälle werden direkt geprüft. Eine Verbindung auf 127.0.0.1 mit dynamischem Port prüft Begrüßung, zwei Pings und Ende. Der Rückstau wird per Zustandsprobe simuliert.
+
+## Separater Node-Vergleich unter Linux
+
+Mit Node 24 erst `node --test metrics.test.js`, dann bei Bedarf `node server.js` starten. Ein Worker lauscht auf 127.0.0.1:8888. Strg+C beendet den Lauf. CSV-Dateien entstehen im Arbeitsverzeichnis. Fehlende Worker-Antworten nach 800 ms oder keine Worker führen zum Überspringen der Messung. Leere Tickreihen ergeben NaN. Mittelwert und 90. Perzentil beziehen sich auf alle erfassten Ticks. Keine automatische Wiederherstellung ausgefallener Worker. Keine Lastfreigabe.
+
+## Historische Dokumentation des Originals
+
+Die folgenden Angaben zu Betriebssystem, Kosten und externen Tests sind historisch. Die lokale Variante ist dafür nicht eingerichtet.
+
 # Node.js test for 1M HTTP Comet connections
 
 This is the server part of my test of 1M concurrent connections on Node.js server.

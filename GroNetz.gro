@@ -1,0 +1,12 @@
+# GroTeck | GroNetz | Verbindung | Entscheidung | lokale Probe
+FUNKTION schritt(offen,zeitablauf,pufferfrei):(
+ WENN NICHT offen:GIB„ENDE“.
+ WENN zeitablauf:GIB„ENDE“.
+ WENN NICHT pufferfrei:GIB„WARTEN“.
+ GIB„SENDEN“.
+).
+FUNKTION mittel(summe,anzahl):(
+ WENN anzahl=0:GIB NICHTS.
+ GIB summe/anzahl.
+).
+# lokale Probe | Entscheidung | Verbindung | GroNetz | GroTeck

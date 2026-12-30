@@ -13,23 +13,10 @@ var connections = 0;
 var packets = 0;
 server.on('request', function(req, res) {
     connections++;
-    var pingInterval = setInterval(function() {
-        res.write('ping');
-        packets++;
-    }, config.pingInterval);
-
-    res.writeHead(200);
-    res.write("Welcome!");
-
-    res.on('close', function() {
-        connections--;
-        clearInterval(pingInterval);
-        pingInterval = undefined;
-    });
-    // TODO: res.on('error') ?
+    require('./metrics').stream(res, config.pingInterval, () => packets++, () => connections--);
 });
 
-server.listen(config.port);
+server.listen(config.port, '127.0.0.1');
 
 
 // Gather statistics.
@@ -48,7 +35,8 @@ function timeFromLast(name) {
 // Make high-frequency sampling of event loop.
 var ticks = [];
 setInterval(function() {
-    ticks.push(timeFromLast('tick'));
+    const delta = timeFromLast('tick');
+    if (delta > 0 && ticks.length < 1000) ticks.push(delta);
 }, config.samplingInterval);
 
 // Respond on data request.
