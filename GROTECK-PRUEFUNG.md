@@ -22,3 +22,6 @@ node --test test/frame-safety.test.js
 Node v24.24.0, 17/17 lokale Tests bestanden: Worker-IDs, doppelte/fremde/späte Antworten, Exit, Disconnect, Fehler beim Senden, Timeouts, synchrone Rückgaben, vollständige/unvollständige Frames, ungültige Daten, Prozessfehler, leere Worker-Liste, keine CSV-Ausgabe bei Fehlern. Tests verwenden EventEmitter und einen VM-Mock, keine echten Server, Prozesse, Cloud-Instanzen oder Netzwerkverbindungen. Kein realer Lasttest. Mathematischer Bezug: zulässige eindeutige Rückwegzuordnung und Kontrolle der vollständigen Ergebnismenge; keine Übertragung eines mathematischen Nachweises auf die gesamte Netzwerksoftware.
 
 30.12.2026 · GT-NODE-RUECKWEG-3012 · lokaler Prüflauf 17/17 · keine Aussage über Produktivbetrieb
+
+## Übernahme in den eigenen Fork · 30.12.2026
+Dennis freigegeben um 11:25 MEZ. [PR #1](https://github.com/dcgrosi/node-millenium/pull/1) in `dcgrosi/node-millenium/master` gemergt (65dd9a15fdae88a88783ffa006cc15381bd62462); alle fünf geänderten Dateien exakt zurückgelesen. [Hauptzweig-Gegenprüfung](https://github.com/dcgrosi/node-millenium/actions/runs/52730502130) erfolgreich, 17/17 Tests, 0 Fehler. Kein Upstream-Merge, kein Netz-, Last- oder Produktivtest.
