@@ -1,10 +1,13 @@
 var cluster = require('cluster');
 var exec = require('child_process').exec;
 var fs = require('fs');
+var frameSafety = require('./frame-safety');
 
 var config = {
     numWorkers: require('os').cpus().length,
     refreshTime: 1000, // Milliseconds between data refreshes.
+    requestTimeout: 5000, // Bound the lifetime of a worker request.
+    frameTimeout: 6000, // Bound the lifetime of an incomplete frame.
     logFileName: "log"+new Date().toISOString().slice(0,19).replace(/:/g,"-")+".csv",
     worker: {
         port: 8888,
@@ -22,20 +25,7 @@ cluster.setupMaster({
 // Fork workers as needed.
 for (var i = 0; i < config.numWorkers; i++)
     (function(worker) {
-        worker.callbacks = {};
-        worker.maxMessageId = 1;
-        worker.requestData = function(callback) {
-            var id = worker.maxMessageId++;
-            worker.callbacks[id] = callback;
-            worker.send({id: id});
-        };
-        worker.on('message', function(data) {
-            if (!data.id) return;
-            var callback = worker.callbacks[data.id];
-            if (!callback) return;
-            delete worker.callbacks[data.id];
-            callback(data);
-        });
+        frameSafety.attachWorkerRequests(worker, config.requestTimeout);
         worker.on('exit', function(code, signal) {
             console.log('Worker died: ', worker.process.pid, code, signal);
         });
@@ -48,6 +38,10 @@ function hrtime() { var hr = process.hrtime(); return hr[0]*1e3 + hr[1]*1e-6; }
 var startTime = hrtime();
 function iterate(step) {
     requestAsyncDataFrame(step, function(dataFrame){
+        if (dataFrame.errors.length) {
+            console.error('Incomplete frame ' + dataFrame.step + ': ' + JSON.stringify(dataFrame.errors));
+            return; // Do not write missing measurements as a complete CSV record.
+        }
         printFrameToScreen(dataFrame);
         logFrame(dataFrame);
     });
@@ -194,7 +188,6 @@ function processDataFrame(d) { // Count cumulative metrics.
 }
 
 function requestAsyncDataFrame(step, callback) {
-    var callbacksToDo = 0;
     var dataFrame = {
         step: step,
         time: hrtime(),
@@ -202,47 +195,52 @@ function requestAsyncDataFrame(step, callback) {
         workerIds: Object.keys(cluster.workers),
         workersData: {},
         workersProc: {},
+        errors: [],
     };
+    var tasks = [
+        {id: 'cpu', run: getCPUStats},
+        {id: 'mem', run: getMemStats},
+        {id: 'masterProc', run: function(done) { getProcessStats(process.pid, done); }}
+    ];
 
-    var checkFinished = function() {
-        if (--callbacksToDo === 0) {
-            processDataFrame(dataFrame);
-            callback(dataFrame);
-        }
-    };
+    if (!dataFrame.workerIds.length) dataFrame.errors.push({id: 'workers', error: 'no workers available'});
 
-    // Request general PC info
-    callbacksToDo++;
-    getCPUStats(function(err, stats) {
-        dataFrame.cpu = stats;
-        checkFinished();
-    });
+    function validWorkerData(data) {
+        return data && Array.isArray(data.ticks) &&
+            data.ticks.every(Number.isFinite) &&
+            Number.isFinite(data.timeFromLast) &&
+            Number.isFinite(data.conns) && Number.isFinite(data.packets) &&
+            data.mem && Number.isFinite(data.mem.heapUsed) && Number.isFinite(data.mem.heapTotal);
+    }
 
-    callbacksToDo++;
-    getMemStats(function(err, stats) {
-        dataFrame.mem = stats;
-        checkFinished();
-    });
-
-    callbacksToDo++;
-    getProcessStats(process.pid, function(err, stats) { // Master process info
-        dataFrame.masterProc = stats;
-        checkFinished();
-    });
-
-    // Request info from workers
     dataFrame.workerIds.forEach(function(id) {
         var worker = cluster.workers[id];
-        callbacksToDo++;
-        worker.requestData(function(data) {
-            dataFrame.workersData[id] = data;
-            checkFinished();
-        });
-        callbacksToDo++;
-        getProcessStats(worker.process.pid, function(err, stats) {
-            dataFrame.workersProc[id] = stats;
-            checkFinished();
-        });
+        tasks.push({id: 'data:' + id, run: function(done) {
+            if (!worker) return done(new Error('worker missing'));
+            worker.requestData(function(err, data) {
+                if (!err && !validWorkerData(data)) err = new Error('invalid worker data');
+                done(err, data);
+            });
+        }});
+        tasks.push({id: 'proc:' + id, run: function(done) {
+            if (!worker || !worker.process) return done(new Error('worker process missing'));
+            getProcessStats(worker.process.pid, done);
+        }});
+    });
+
+    frameSafety.collectFrame(tasks, config.frameTimeout, function(errors, results) {
+        dataFrame.errors = dataFrame.errors.concat(errors);
+        if (!dataFrame.errors.length) {
+            dataFrame.cpu = results.cpu;
+            dataFrame.mem = results.mem;
+            dataFrame.masterProc = results.masterProc;
+            dataFrame.workerIds.forEach(function(id) {
+                dataFrame.workersData[id] = results['data:' + id];
+                dataFrame.workersProc[id] = results['proc:' + id];
+            });
+            processDataFrame(dataFrame);
+        }
+        callback(dataFrame);
     });
 }
 
