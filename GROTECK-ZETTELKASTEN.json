@@ -1,0 +1,176 @@
+{
+  "kennung": "GT-NODE-HANDBUCH-3012",
+  "titel": "GroTeck Knotenhandbuch – node-millenium",
+  "autor": "Dennis Christian Großer (Grundsätze und Auftrag); Navi (KI-unterstützte Zusammenstellung)",
+  "orcid": "https://orcid.org/0009-0001-0727-9505",
+  "datum": "2026-12-30",
+  "herkunft": "GroTeck Hausmeisterservice / KiBi Spezial",
+  "original": "https://github.com/ashtuchkin/node-millenium",
+  "fork": "https://github.com/dcgrosi/node-millenium",
+  "original_commit": "0c4b0fc04744c425ccfc2492d1026bc2535b6bc9",
+  "handbuch": "GROTECK-KNOTENHANDBUCH.md",
+  "prinzip": "Ein gemeinsamer Text; Index enthält ausschließlich Wegweiser, Stichwörter und Status. Keine automatische Wissensfreigabe.",
+  "zettel": [
+    {
+      "kennung": "GT-NODE-Z01",
+      "titel": "Herkunft und Auftrag",
+      "anchor": "z01-herkunft-und-auftrag",
+      "tags": [
+        "herkunft",
+        "auftrag",
+        "fork",
+        "autor",
+        "groTeck",
+        "knoten"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/dcgrosi/blob/main/Projekte.md",
+        "https://github.com/dcgrosi/node-millenium/blob/0c4b0fc04744c425ccfc2492d1026bc2535b6bc9/README.md"
+      ],
+      "status": "dokumentiert",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z01-herkunft-und-auftrag",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z02",
+      "titel": "Grundsprache und Universalformel",
+      "anchor": "z02-grundsprache-und-universalformel",
+      "tags": [
+        "unterschied",
+        "bezug",
+        "ubu",
+        "wechselwirkung",
+        "mathematik",
+        "universalformel",
+        "kleinste",
+        "sinnvollste"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Glossar.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Millennium/Universalformel.md",
+        "https://doi.org/10.5281/zenodo.25754389"
+      ],
+      "status": "Arbeitsrahmen",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z02-grundsprache-und-universalformel",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z03",
+      "titel": "Modulprinzip und Wissenszettel",
+      "anchor": "z03-modulprinzip-und-wissenszettel",
+      "tags": [
+        "modul",
+        "box",
+        "zettel",
+        "zettelkasten",
+        "superverbindungspunkt",
+        "kopfzeile",
+        "fußzeile",
+        "fusszeile",
+        "endlich-gebaut",
+        "unendlich-drehbar"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/README.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Millennium/Universalformel.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/GroModulbauplan.lean",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Forschungsverbund/README.md"
+      ],
+      "status": "Arbeitsstandard",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z03-modulprinzip-und-wissenszettel",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z04",
+      "titel": "Konkreter Rueckweg",
+      "anchor": "z04-konkreter-rueckweg",
+      "tags": [
+        "rückweg",
+        "rueckweg",
+        "worker",
+        "anfrage",
+        "antwort",
+        "id",
+        "timeout",
+        "fehler",
+        "post"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/node-millenium/blob/master/GROTECK-PRUEFUNG.md",
+        "https://github.com/dcgrosi/node-millenium/pull/1",
+        "https://github.com/dcgrosi/node-millenium/actions/runs/52730502130"
+      ],
+      "status": "lokal und CI geprüft",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z04-konkreter-rueckweg",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z05",
+      "titel": "Pruefung und Freigabe",
+      "anchor": "z05-pruefung-und-freigabe",
+      "tags": [
+        "prüfung",
+        "pruefung",
+        "gegenprobe",
+        "freigabe",
+        "tür",
+        "tuer",
+        "sicherheit",
+        "schutz",
+        "stopp"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/README.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Nachpruefen.md",
+        "https://github.com/dcgrosi/node-millenium/blob/master/GROTECK-PRUEFUNG.md"
+      ],
+      "status": "Arbeitsstandard",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z05-pruefung-und-freigabe",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z06",
+      "titel": "Lernen und Rueckkopplung",
+      "anchor": "z06-lernen-und-rueckkopplung",
+      "tags": [
+        "lernen",
+        "rueckkopplung",
+        "rückkopplung",
+        "geschichte",
+        "entwicklung",
+        "erfahrung"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/node-millenium/blob/master/GROTECK-PRUEFUNG.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Glossar.md",
+        "https://github.com/dcgrosi/dcgrosi/blob/main/Projekte.md"
+      ],
+      "status": "Arbeitsstandard mit belegtem Beispiel",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z06-lernen-und-rueckkopplung",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    },
+    {
+      "kennung": "GT-NODE-Z07",
+      "titel": "Offene Anschluesse",
+      "anchor": "z07-offene-anschluesse",
+      "tags": [
+        "grocode",
+        "gronetz",
+        "modul-modul",
+        "lean",
+        "offen",
+        "zukunft",
+        "anschluss"
+      ],
+      "quellen": [
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/GroCode/",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/Forschungsverbund/Teilloesungen/Dreier-Phasenrueckweg.md",
+        "https://github.com/dcgrosi/GroTeckMathe/blob/main/GroModulbauplan.lean",
+        "https://github.com/dcgrosi/dcgrosi/blob/main/Projekte.md"
+      ],
+      "status": "offen",
+      "weg": "GROTECK-KNOTENHANDBUCH.md#z07-offene-anschluesse",
+      "rueckweg": "GROTECK-KNOTENHANDBUCH.md#einstieg"
+    }
+  ]
+}

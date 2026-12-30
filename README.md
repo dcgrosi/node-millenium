@@ -60,3 +60,7 @@ Dotted line - connection count, with maximum at 1 million.
 
 
 ## License: MIT
+
+## GroTeck – Ergänzung in diesem Fork
+
+Das historische Original bleibt oben unverändert erhalten. Der eigene Fork von Dennis Christian Großer ([ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505)) führt ergänzend ein [Knotenhandbuch](GROTECK-KNOTENHANDBUCH.md) mit Grundsätzen, Originalbelegen, Prüfstatus und Rückweg. Der [maschinenlesbare Zettelindex](GROTECK-ZETTELKASTEN.json) weist auf dieselben Zettel. [Prüfbericht der Worker-Rückweg-Reparatur](GROTECK-PRUEFUNG.md). Kein neuer Lasttest, keine Änderung des Upstream-Projekts.
