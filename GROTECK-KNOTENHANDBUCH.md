@@ -85,4 +85,8 @@ Rückweg / Freigabe:
 
 Der Zettel soll befragbar sein: „Woher kommt das?“, „Welche Module helfen?“, „Was ist bewiesen?“, „Was bleibt offen?“, „Wie komme ich zurück?“. Wenn die gesuchte Aussage nicht vorhanden ist, wird keine Antwort erfunden.
 
-30.12.2026	Knotenhandbuch und Wegweiser erstellt; Freigabe zur Übernahme offen	Navi	GroTeck Hausmeisterservice / KiBi Spezial	NODE-MILLENIUM
+## Prüf- und Freigabestand
+
+Am 30.12.2026, 11:34 MEZ, von Dennis zur Übernahme freigegeben; [PR #2](https://github.com/dcgrosi/node-millenium/pull/2) in seinem eigenen Fork übernommen. Sieben Abschnitts-/Rückverweise und 22 Quellenverweise auf Struktur geprüft, Handbuch, JSON und README auf master identisch zurückgelesen. [Hauptzweig-CI](https://github.com/dcgrosi/node-millenium/actions/runs/52731951768): erfolgreich (bestehende Softwaretests), keine Laufzeitänderung durch das Handbuch. Upstream und private Buchbestände unverändert.
+
+30.12.2026	Öffentlich übernommen; Hauptzweig geprüft	Navi	GroTeck Hausmeisterservice / KiBi Spezial	NODE-MILLENIUM
