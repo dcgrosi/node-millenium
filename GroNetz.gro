@@ -9,4 +9,20 @@ FUNKTION mittel(summe,anzahl):(
  WENN anzahl=0:GIB NICHTS.
  GIB summe/anzahl.
 ).
+FUNKTION vorwert(a,b):(
+ a+b⇒z.
+ WENN z>9:z-9⇒z.
+ GIB z.
+).
+FUNKTION rueckwert(b,z):(
+ z-b⇒a.
+ WENN a<1:a+9⇒a.
+ GIB a.
+).
+FUNKTION pruefe(nummer,antwort,a,b,c,z):(
+ WENN NICHT nummer=antwort:GIB„FALSCHER BEZUG“.
+ WENN NICHT b=c:GIB„FALSCHE UEBERGABE“.
+ WENN NICHT rueckwert(c,z)=a:GIB„FALSCHER WERT“.
+ GIB„OK“.
+).
 # lokale Probe | Entscheidung | Verbindung | GroNetz | GroTeck
